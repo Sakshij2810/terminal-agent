@@ -6,20 +6,17 @@ import PromptHistory from "./components/PromptHistory";
 import PromptInput from "./components/PromptInput";
 import StatusBar from "./components/StatusBar";
 
+import { APP_CONFIG } from "./config/config";
+import { executeAgent } from "./services/agentService";
+
 import type { PromptEntry } from "./types";
 
 export default function App() {
   const [history, setHistory] = useState<PromptEntry[]>([]);
   const [status, setStatus] = useState("Ready");
+  const [busy, setBusy] = useState(false);
 
-  const config = {
-    version: "0.1.0",
-    provider: "Groq",
-    model: "openai/gpt-oss-20b",
-    mode: "main",
-  };
-
-  const handleSubmit = (content: string) => {
+  const handleSubmit = async (content: string) => {
     const entry: PromptEntry = {
       id: Date.now(),
       content,
@@ -27,27 +24,64 @@ export default function App() {
     };
 
     setHistory((previous) => [...previous, entry]);
-    setStatus("Ready");
+    setBusy(true);
+    setStatus("Running");
+
+    try {
+      const result = await executeAgent(content);
+
+      setHistory((previous) => [
+        ...previous,
+        {
+          id: Date.now() + 1,
+          content: result.answer || "Agent returned an empty response.",
+          timestamp: new Date(),
+        },
+      ]);
+
+      setStatus("Ready");
+    } catch (error) {
+      const message = error instanceof Error ? error.message : "Unknown error";
+
+      setHistory((previous) => [
+        ...previous,
+        {
+          id: Date.now() + 1,
+          content: `Error: ${message}`,
+          timestamp: new Date(),
+        },
+      ]);
+
+      setStatus("Error");
+    } finally {
+      setBusy(false);
+    }
   };
 
   return (
     <Box flexDirection="column" paddingX={1}>
       <Header
-        version={config.version}
-        model={config.model}
+        version={APP_CONFIG.version}
+        model={APP_CONFIG.model}
         cwd={process.cwd()}
       />
 
       <PromptHistory entries={history} />
 
+      {busy && (
+        <Box marginY={1}>
+          <Text color="yellow">● MyPi is working...</Text>
+        </Box>
+      )}
+
       <Box marginTop={1}>
-        <PromptInput onSubmit={handleSubmit} />
+        <PromptInput onSubmit={handleSubmit} disabled={busy} />
       </Box>
 
       <StatusBar
-        provider={config.provider}
+        provider={APP_CONFIG.provider}
         model="default"
-        mode={`/${config.mode}`}
+        mode={`/${APP_CONFIG.mode}`}
         status={status}
       />
     </Box>

@@ -1,15 +1,62 @@
-// index.ts
+import { main as runAgent } from "./src/orchestration/agentOrchestrator";
 
-import { main as gemini } from "./extraProviders/gemini";
-import { main as openrouter } from "./extraProviders/openrouter";
-import { main as sambanova } from "./extraProviders/sambanova";
-// index.ts
+const PORT = Number(process.env.PORT || 3000);
 
-import { main as groq } from "./src/orchestration/agentOrchestrator";
+const server = Bun.serve({
+  port: PORT,
 
-// Choose which provider to run:
+  async fetch(request) {
+    const url = new URL(request.url);
 
-await groq(); //  for now good among all of them
-// await gemini(); // working very slow
-// await openrouter(); // always giving not enough credit error
-// await sambanova(); // SambaNova requires a payment method.
+    if (request.method === "GET" && url.pathname === "/health") {
+      return Response.json({
+        success: true,
+        name: "MyPi Server",
+        status: "running",
+      });
+    }
+
+    if (request.method === "POST" && url.pathname === "/api/agent/run") {
+      try {
+        const body = (await request.json()) as {
+          prompt?: unknown;
+        };
+
+        if (typeof body.prompt !== "string" || !body.prompt.trim()) {
+          return Response.json(
+            { success: false, error: "A valid prompt is required." },
+            { status: 400 },
+          );
+        }
+
+        const result = await runAgent(body.prompt);
+
+        return Response.json({
+          success: true,
+          ...result,
+        });
+      } catch (error) {
+        console.error("Agent execution failed:", error);
+
+        return Response.json(
+          {
+            success: false,
+            error:
+              error instanceof Error
+                ? error.message
+                : "Agent execution failed.",
+          },
+          { status: 500 },
+        );
+      }
+    }
+
+    return Response.json(
+      { success: false, error: "Route not found." },
+      { status: 404 },
+    );
+  },
+});
+
+console.log(`\nMyPi server running at http://localhost:${server.port}`);
+console.log(`Health: http://localhost:${server.port}/health`);

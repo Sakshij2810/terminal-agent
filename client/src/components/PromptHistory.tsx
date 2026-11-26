@@ -15,11 +15,10 @@ export default function PromptHistory({ entries }: PromptHistoryProps) {
         <Box key={entry.id} flexDirection="column" marginBottom={1}>
           <Box>
             <Text color="cyan" bold>
-              {"> "}
+              ❯{" "}
             </Text>
-            <Text color="white">{entry.content}</Text>
+            <Text>{entry.content}</Text>
           </Box>
-          <Text color="gray"> Submitted</Text>
         </Box>
       ))}
     </Box>

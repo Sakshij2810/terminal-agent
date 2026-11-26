@@ -7,20 +7,22 @@ import { runSubAgent } from "../agents/subAgent";
 import { getTotalAgentsCreated } from "../agents/agentCounter";
 
 import { systemPromptContent } from "../prompts/content.prompt";
-import {
-  prompt1,
-  prompt4,
-  prompt5,
-  prompt6,
-  prompt7,
-} from "../prompts/prompts";
-
 import { agentConfig } from "../config/agent.config";
 
 import type { ChatMessages } from "../types/groq.types";
 
-export async function main(): Promise<void> {
+export interface AgentRunResult {
+  answer: string;
+  duration: number;
+  totalAgents: number;
+}
+
+export async function main(prompt: string): Promise<AgentRunResult> {
   const startTime = Date.now();
+
+  if (!prompt.trim()) {
+    throw new Error("Prompt cannot be empty.");
+  }
 
   const messages: ChatMessages = [
     {
@@ -29,21 +31,20 @@ export async function main(): Promise<void> {
     },
     {
       role: "user",
-      content: prompt7,
+      content: prompt,
     },
   ];
 
+  console.log("\n========================================");
+  console.log("          LOCAL GROQ CODING AGENT");
+  console.log("========================================");
+  console.log(`Model: ${process.env.GROQ_MODEL || "openai/gpt-oss-20b"}`);
+  console.log(`Maximum depth: ${agentConfig.maxSubAgentDepth}`);
+  console.log(`Maximum agents: ${agentConfig.maxTotalAgents}`);
+  console.log(`Prompt: ${prompt}`);
+
   try {
-    console.log("\n========================================");
-    console.log("       LOCAL GROQ CODING AGENT");
-    console.log("========================================");
-
-    console.log(`Maximum depth: ${agentConfig.maxSubAgentDepth}`);
-
-    console.log(`Maximum agents: ${agentConfig.maxTotalAgents}`);
-
-    // Start the main agent and inject the sub-agent implementation.
-    const finalAnswer = await runAgentLoop(
+    const answer = await runAgentLoop(
       messages,
       agentConfig.maxIterations,
       "main",
@@ -51,12 +52,13 @@ export async function main(): Promise<void> {
       runSubAgent,
     );
 
-    console.log("\n========== FINAL ANSWER ==========\n");
-    console.log(finalAnswer);
+    const duration = (Date.now() - startTime) / 1000;
 
-    console.log(`Total agents created: ${getTotalAgentsCreated()}`);
-  } catch (error) {
-    console.error("\nAgent execution failed:", error);
+    return {
+      answer,
+      duration,
+      totalAgents: getTotalAgentsCreated(),
+    };
   } finally {
     console.log(
       `\nTotal execution time: ${(Date.now() - startTime) / 1000} sec`,
