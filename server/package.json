@@ -1,0 +1,23 @@
+{
+  "name": "terminal-agent",
+  "module": "index.ts",
+  "type": "module",
+  "private": true,
+  "scripts": {
+    "typecheck": "bun check",
+    "start": "bun run index.ts",
+    "dev": "bun --watch run index.ts"
+  },
+  "devDependencies": {
+    "@types/bun": "latest"
+  },
+  "peerDependencies": {
+    "typescript": "^7"
+  },
+  "dependencies": {
+    "@google/genai": "^3.6.1",
+    "@openrouter/sdk": "^1.5.134",
+    "groq-sdk": "^1.6.0",
+    "sambanova": "^1.11.1"
+  }
+}

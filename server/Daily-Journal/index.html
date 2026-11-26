@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Daily Journal</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="container">
+    <aside class="sidebar">
+      <h1 class="logo">Daily Journal</h1>
+      <nav>
+        <ul>
+          <li data-filter="all"><a href="#">All Tasks <span class="count" id="count-all">0</span></a></li>
+          <li data-filter="today"><a href="#">Today <span class="count" id="count-today">0</span></a></li>
+          <li data-filter="upcoming"><a href="#">Upcoming <span class="count" id="count-upcoming">0</span></a></li>
+          <li data-filter="completed"><a href="#">Completed <span class="count" id="count-completed">0</span></a></li>
+        </ul>
+      </nav>
+      <blockquote id="quote"></blockquote>
+    </aside>
+    <main class="main">
+      <header>
+        <h2 id="greeting">Good morning, let's make today count.</h2>
+        <p id="today-date"></p>
+      </header>
+      <section class="add-task">
+        <input type="text" id="new-title" placeholder="New task title" />
+        <textarea id="new-desc" placeholder="Description (optional)"></textarea>
+        <select id="new-priority">
+          <option value="Low">Low</option>
+          <option value="Medium">Medium</option>
+          <option value="High">High</option>
+        </select>
+        <input type="date" id="new-due" />
+        <button id="add-btn">Add Task</button>
+      </section>
+      <section class="search">
+        <input type="text" id="search" placeholder="Search tasks" />
+      </section>
+      <ul id="task-list" class="task-list"></ul>
+    </main>
+    <aside class="summary">
+      <h3>Summary</h3>
+      <p>Completed today: <span id="completed-today">0</span></p>
+      <p>Pending: <span id="pending-count">0</span></p>
+      <p>Progress: <span id="progress-percent">0%</span></p>
+      <div class="progress-bar">
+        <div id="progress-fill" class="progress-fill"></div>
+      </div>
+    </aside>
+  </div>
+  <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,45 @@
+/* Basic reset */
+*{margin:0;padding:0;box-sizing:border-box;}
+body{font-family:Arial,Helvetica,sans-serif;background:#fdf9f2;color:#333;line-height:1.6;}
+.container{display:flex;min-height:100vh;}
+.sidebar{width:260px;background:#fff;border-right:1px solid #e0e0e0;padding:20px;}
+.logo{font-size:1.8rem;color:#4a4a4a;margin-bottom:30px;}
+nav ul{list-style:none;}
+nav li{margin:10px 0;}
+nav a{color:#555;text-decoration:none;display:flex;justify-content:space-between;}
+nav a:hover{color:#000;}
+.count{background:#d0e6a5;color:#2b6c2b;padding:2px 6px;border-radius:12px;font-size:0.8rem;}
+blockquote{font-style:italic;color:#777;margin-top:40px;}
+.main{flex:1;padding:20px;}
+header{margin-bottom:20px;}
+#today-date{color:#777;}
+.add-task{display:flex;gap:10px;margin-bottom:20px;}
+#new-title{flex:1;padding:8px;border:1px solid #ccc;border-radius:4px;}
+#new-desc{flex:2;padding:8px;border:1px solid #ccc;border-radius:4px;height:60px;}
+#new-priority{padding:8px;border:1px solid #ccc;border-radius:4px;}
+#new-due{padding:8px;border:1px solid #ccc;border-radius:4px;}
+#add-btn{padding:8px 12px;background:#4a90e2;color:#fff;border:none;border-radius:4px;cursor:pointer;}
+#add-btn:hover{background:#357ab8;}
+.search{margin-bottom:20px;}
+#search{width:100%;padding:8px;border:1px solid #ccc;border-radius:4px;}
+.task-list{list-style:none;}
+.task-item{display:flex;align-items:center;border-bottom:1px solid #eee;padding:10px 0;}
+.task-item.completed .title{text-decoration:line-through;color:#777;}
+.task-item .checkbox{margin-right:10px;}
+.task-item .title{flex:1;}
+.task-item .priority{margin-left:10px;padding:2px 6px;border-radius:4px;font-size:0.8rem;}
+.task-item .priority.Low{background:#d0e6a5;color:#2b6c2b;}
+.task-item .priority.Medium{background:#ffd89b;color:#b97b0c;}
+.task-item .priority.High{background:#ff9ea0;color:#a62e32;}
+.task-item .due{margin-left:10px;font-size:0.8rem;color:#555;}
+.task-item .actions{margin-left:10px;}
+.task-item .actions button{background:none;border:none;color:#888;cursor:pointer;margin-left:5px;}
+.task-item .actions button:hover{color:#000;}
+.summary{width:260px;border-left:1px solid #e0e0e0;padding:20px;background:#fff;}
+.progress-bar{width:100%;height:10px;background:#e0e0e0;border-radius:5px;margin-top:5px;}
+.progress-fill{height:100%;background:#4a90e2;border-radius:5px;}
+@media (max-width:768px){
+  .container{flex-direction:column;}
+  .sidebar,.summary{width:100%;border:none;border-bottom:1px solid #e0e0e0;}
+  .summary{border-top:none;}
+}
