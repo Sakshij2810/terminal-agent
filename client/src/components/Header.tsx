@@ -15,7 +15,7 @@ export default function Header({ version, model, cwd }: HeaderProps) {
           {"  ◆ "}
         </Text>
         <Text bold color="white">
-          MyPi Code
+          Sakshi's Code
         </Text>
       </Box>
 

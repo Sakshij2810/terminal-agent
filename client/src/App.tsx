@@ -70,7 +70,7 @@ export default function App() {
 
       {busy && (
         <Box marginY={1}>
-          <Text color="yellow">● MyPi is working...</Text>
+          <Text color="yellow">● Sakshi's code is working...</Text>
         </Box>
       )}
 
